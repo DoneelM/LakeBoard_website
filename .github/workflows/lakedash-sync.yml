@@ -1,5 +1,5 @@
-name: LakeBoard sync
-# Goes red when LakeBoard's decision records have changed since the features
+name: LakeDash sync
+# Goes red when LakeDash's decision records have changed since the features
 # pages were last checked against them. It is a warning, not a gate: it never
 # blocks the Pages deploy. The daily run catches changes between site edits.
 on:
@@ -21,5 +21,5 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - name: Compare with LakeBoard decision records
+      - name: Compare with LakeDash decision records
         run: npm run sync:check

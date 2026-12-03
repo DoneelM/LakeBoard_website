@@ -3,8 +3,7 @@
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const dashboards = {
-    'city-trips': ['City Trips', 'Explore New York taxi trips through date filters, daily trends and an hourly heatmap.'],
-    'sales-margin': ['Sales & Margin', 'Follow sales performance, margin and the commercial drivers behind the totals.'],
+    'city-trips': ['City Trips', 'New York taxi trips: the weekend a blizzard stopped the city, rush-hour speed, where trips go and airport runs.'],
     'bakery-franchises': ['Bakery Franchises', 'Compare bakery franchise performance and explore the shape of the business.'],
     'travel-marketplace': ['Travel Marketplace', 'Explore booking performance, destinations and travel marketplace trends.'],
     'guest-experience': ['Guest Experience', 'See the guest experience through service, feedback and hospitality measures.'],
@@ -52,7 +51,7 @@
     const img = opener.querySelector('img');
     $('#capture-title').textContent = opener.dataset.enlarge || $('#gallery-name').textContent;
     $('#dialog-image').src = img?.src || opener.href;
-    $('#dialog-image').alt = img?.alt || opener.dataset.enlarge || 'LakeBoard product capture';
+    $('#dialog-image').alt = img?.alt || opener.dataset.enlarge || 'LakeDash product capture';
     document.body.classList.add('dialog-open');
     dialog.showModal();
   }
@@ -71,7 +70,7 @@
 
   $('#copy-clone').addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('git clone https://github.com/DoneelM/LakeBoard.git');
+      await navigator.clipboard.writeText('git clone https://github.com/DoneelM/LakeDash.git');
       $('#copy-status').textContent = 'Command copied.';
     } catch {
       $('#copy-status').textContent = 'Select and copy the command above.';
@@ -83,7 +82,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 760px), (max-height: 600px)');
   let userReduced = false;
-  try { userReduced = localStorage.getItem('lakeboard-reduce-motion') === 'true'; } catch { /* Storage is optional. */ }
+  try { userReduced = localStorage.getItem('lakedash-reduce-motion') === 'true'; } catch { /* Storage is optional. */ }
   let runtime;
   let frame = 0;
   const assembly = $('.assembly');
@@ -132,13 +131,13 @@
   }
   $('#motion-toggle').addEventListener('click', () => {
     userReduced = !userReduced;
-    try { localStorage.setItem('lakeboard-reduce-motion', String(userReduced)); } catch { /* Optional preference. */ }
+    try { localStorage.setItem('lakedash-reduce-motion', String(userReduced)); } catch { /* Optional preference. */ }
     configureMotion();
   });
   reduced.addEventListener('change', configureMotion);
   compact.addEventListener('change', configureMotion);
   addEventListener('scroll', queueAssembly, { passive: true });
   addEventListener('resize', queueAssembly, { passive: true });
-  addEventListener('lakeboard:layout', () => { runtime?.layout(); queueAssembly(); });
+  addEventListener('lakedash:layout', () => { runtime?.layout(); queueAssembly(); });
   configureMotion();
 })();

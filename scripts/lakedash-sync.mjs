@@ -1,7 +1,7 @@
-// Tells you when the LakeBoard decision records have moved on since this site's
+// Tells you when the LakeDash decision records have moved on since this site's
 // features pages were last checked against them.
 //
-//   npm run sync:check    compare LakeBoard's records with docs/lakeboard-decisions.json
+//   npm run sync:check    compare LakeDash's records with docs/lakedash-decisions.json
 //   npm run sync:update   record the current records, after updating the site's copy
 //
 // Each record is identified by its git blob hash, so a new record, an edited
@@ -13,8 +13,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const REPOSITORY = 'DoneelM/LakeBoard';
-const SNAPSHOT = fileURLToPath(new URL('../docs/lakeboard-decisions.json', import.meta.url));
+export const REPOSITORY = 'DoneelM/LakeDash';
+const SNAPSHOT = fileURLToPath(new URL('../docs/lakedash-decisions.json', import.meta.url));
 const RECORD = /^docs\/decisions\/(\d{4}-[a-z0-9-]+\.md)$/;
 
 // `git ls-tree` lines look like: "100644 blob <sha>\tdocs/decisions/0001-x.md".
@@ -39,21 +39,21 @@ export function diffRecords(recorded, current) {
 
 export function report(diff, { from, to }) {
   const total = diff.added.length + diff.changed.length + diff.removed.length;
-  if (!total) return { ok: true, text: `LakeBoard decision records match the site (${REPOSITORY}@${to.slice(0, 7)}).` };
+  if (!total) return { ok: true, text: `LakeDash decision records match the site (${REPOSITORY}@${to.slice(0, 7)}).` };
   const link = (name) => `https://github.com/${REPOSITORY}/blob/${to}/docs/decisions/${name}`;
   const lines = [
-    `LakeBoard's decision records changed since the features pages were checked (${from.slice(0, 7)} -> ${to.slice(0, 7)}).`,
+    `LakeDash's decision records changed since the features pages were checked (${from.slice(0, 7)} -> ${to.slice(0, 7)}).`,
     ...diff.added.map((n) => `  added    ${n}  ${link(n)}`),
     ...diff.changed.map((n) => `  changed  ${n}  ${link(n)}`),
     ...diff.removed.map((n) => `  removed  ${n}`),
     `Full diff: https://github.com/${REPOSITORY}/compare/${from}...${to}`,
-    'Review src/features/ against these records, update what changed, then run `npm run sync:update` and commit docs/lakeboard-decisions.json.',
+    'Review src/features/ against these records, update what changed, then run `npm run sync:update` and commit docs/lakedash-decisions.json.',
   ];
   return { ok: false, text: lines.join('\n') };
 }
 
 function fetchCurrent(ref) {
-  const dir = mkdtempSync(join(tmpdir(), 'lakeboard-'));
+  const dir = mkdtempSync(join(tmpdir(), 'lakedash-'));
   try {
     const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
     git('clone', '--quiet', '--depth', '1', '--filter=blob:none', '--no-checkout', '--branch', ref,
@@ -65,7 +65,7 @@ function fetchCurrent(ref) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const ref = process.env.LAKEBOARD_REF || 'main';
+  const ref = process.env.LAKEDASH_REF || 'main';
   const current = fetchCurrent(ref);
   if (!Object.keys(current.records).length) throw new Error(`No decision records found in ${REPOSITORY}@${ref}`);
   if (process.argv.includes('--update')) {

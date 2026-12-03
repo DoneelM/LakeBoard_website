@@ -1,0 +1,8 @@
+# Cloudflare Pages: sent as real HTTP headers on every page (https://lakedash.dev).
+# The Content-Security-Policy is the pages' meta policy plus frame-ancestors, which a meta tag can't set.
+# scripts/check.mjs fails if the two drift apart.
+/*
+  Content-Security-Policy: default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

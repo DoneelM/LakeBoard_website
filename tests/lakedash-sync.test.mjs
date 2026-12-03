@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { diffRecords, parseTree, report } from '../scripts/lakeboard-sync.mjs';
+import { diffRecords, parseTree, report } from '../scripts/lakedash-sync.mjs';
 
 const tree = [
   '100644 blob aaa\tdocs/decisions/0001-one-app.md',

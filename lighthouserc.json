@@ -5,10 +5,10 @@
       "startServerCommand": "PORT=4173 node scripts/serve.mjs",
       "startServerReadyPattern": "Local:",
       "url": [
-        "http://127.0.0.1:4173/LakeBoard_website/",
-        "http://127.0.0.1:4173/LakeBoard_website/agent/",
-        "http://127.0.0.1:4173/LakeBoard_website/features/",
-        "http://127.0.0.1:4173/LakeBoard_website/features/how-it-works/"
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/agent/",
+        "http://127.0.0.1:4173/features/",
+        "http://127.0.0.1:4173/features/how-it-works/"
       ],
       "settings": { "chromeFlags": "--no-sandbox" }
     },

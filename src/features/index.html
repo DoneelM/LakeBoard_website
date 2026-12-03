@@ -5,15 +5,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06080C">
-  <title>LakeBoard · Features</title>
-  <meta name="description" content="What LakeBoard does today: hosting many dashboards in one Databricks App, viewer-authorized queries, caching, freshness, Ask Genie, Power BI and Claude dashboard migration, and dev/test/prod delivery.">
-  <meta property="og:title" content="LakeBoard · Features">
-  <meta property="og:description" content="Every LakeBoard feature in plain language, with a technical drill-through for each one.">
+  <title>LakeDash · Features</title>
+  <meta name="description" content="What LakeDash does today: hosting many dashboards in one Databricks App, viewer-authorized queries, caching, freshness, Ask Genie, Power BI and Claude dashboard migration, and dev/test/prod delivery.">
+  <meta property="og:title" content="LakeDash · Features">
+  <meta property="og:description" content="Every LakeDash feature in plain language, with a technical drill-through for each one.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://doneelm.github.io/LakeBoard_website/features/">
-  <link rel="canonical" href="https://doneelm.github.io/LakeBoard_website/features/">
-  <meta property="og:image" content="https://doneelm.github.io/LakeBoard_website/assets/social-preview.jpg">
-  <meta property="og:image:alt" content="LakeBoard showcase with actual dashboard screenshots and the headline Many dashboards. One shared app.">
+  <meta property="og:url" content="https://lakedash.dev/features/">
+  <link rel="canonical" href="https://lakedash.dev/features/">
+  <meta property="og:image" content="https://lakedash.dev/assets/social-preview.jpg">
+  <meta property="og:image:alt" content="LakeDash showcase with actual dashboard screenshots and the headline Many dashboards. One shared app.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,26 +24,26 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="wordmark" href="../" aria-label="LakeBoard home"><img src="../assets/logo.svg" width="32" height="32" alt="">LakeBoard<span class="brand-dot">/</span></a>
+  <a class="wordmark" href="../" aria-label="LakeDash home"><img src="../assets/logo.svg" width="32" height="32" alt="">LakeDash<span class="brand-dot">/</span></a>
   <nav aria-label="Main navigation"><a href="../#approach">The approach</a><a href="../#dashboards">Dashboards</a><a href="../#costs">Costs</a><a href="../#build">Build with it</a><a href="./" aria-current="page">Features</a></nav>
   <div class="header-actions">
     <div class="site-modes" role="group" aria-label="Website mode">
       <a href="../" aria-current="true">Human</a>
       <a href="../agent/">Agent</a>
     </div>
-    <a class="header-github" href="https://github.com/DoneelM/LakeBoard">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="header-github" href="https://github.com/DoneelM/LakeDash">GitHub <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main id="main" class="wrap features-page">
   <div class="features-intro">
-    <p class="eyebrow">LakeBoard / Features</p>
-    <h1>What LakeBoard <em>does today.</em></h1>
-    <p>A plain-language list of what is built into the <a href="https://github.com/DoneelM/LakeBoard">LakeBoard repository</a>. Every card drills through to a technical section: how the feature works, how to set it up and where it stops.</p>
+    <p class="eyebrow">LakeDash / Features</p>
+    <h1>What LakeDash <em>does today.</em></h1>
+    <p>A plain-language list of what is built into the <a href="https://github.com/DoneelM/LakeDash">LakeDash repository</a>. Every card drills through to a technical section: how the feature works, how to set it up and where it stops.</p>
     <div class="features-actions"><a class="button primary" href="./how-it-works/">How it all works <span aria-hidden="true">↘</span></a><a class="text-link" href="#not-included">What it doesn’t do <span aria-hidden="true">↓</span></a></div>
   </div>
 
   <dl class="status-legend" aria-label="Feature status key">
-    <div><dt><span class="status status-built">Built in</span></dt><dd>Works once LakeBoard is deployed.</dd></div>
+    <div><dt><span class="status status-built">Built in</span></dt><dd>Works once LakeDash is deployed.</dd></div>
     <div><dt><span class="status status-optin">Opt-in</span></dt><dd>Built in, switched on per dataset, dashboard or environment.</dd></div>
     <div><dt><span class="status status-setup">You set it up</span></dt><dd>A documented pattern you configure in your workspace, outside the repository.</dd></div>
     <div><dt><span class="status status-progress">In progress</span></dt><dd>Usable now. Its decision record is still open.</dd></div>
@@ -67,7 +67,7 @@
       <article class="feature-card" id="card-claude-artifacts"><div class="feature-tags"><span class="status status-built">Built in</span></div><h3>Host Claude dashboards as they are</h3><p>A business user builds a dashboard in Claude and shares the link. It is imported as a draft with its page unchanged, then the data team connects it to Unity Catalog and checks the numbers against the original.</p><p class="feature-key mono">page: artifact · status: draft</p><a class="feature-drill" href="./how-it-works/#claude-artifacts">How it works<span class="sr-only">: host Claude dashboards as they are</span> <span aria-hidden="true">→</span></a></article>
       <article class="feature-card" id="card-power-bi"><div class="feature-tags"><span class="status status-built">Built in</span></div><h3>Power BI migration helpers</h3><p>See who uses each report, summarise a Power BI project’s measures, security roles and visuals, and record how the new dashboard’s numbers reconcile with the old report. Helpers, not an automatic converter.</p><p class="feature-key mono">powerbi_usage.py · pbip_summary.py</p><a class="feature-drill" href="./how-it-works/#power-bi">How it works<span class="sr-only">: Power BI migration helpers</span> <span aria-hidden="true">→</span></a></article>
       <article class="feature-card" id="card-responsive"><div class="feature-tags"><span class="status status-built">Built in</span></div><h3>Phone and keyboard ready</h3><p>The navigation collapses into a drawer on small screens, tiles wrap and charts stack. Every dashboard is expected to work at phone width and with the keyboard.</p><p class="feature-key mono">Responsive browser layout</p><a class="feature-drill" href="./how-it-works/#responsive">How it works<span class="sr-only">: phone and keyboard ready</span> <span aria-hidden="true">→</span></a></article>
-      <article class="feature-card" id="card-samples"><div class="feature-tags"><span class="status status-built">Built in</span></div><h3>Eight sample dashboards</h3><p>Working examples over the built-in Databricks <code>samples</code> catalog, from taxi trips to world weather, so you can try LakeBoard in most workspaces, including Databricks Free Edition.</p><p class="feature-key mono">samples.* · Free Edition</p><a class="feature-drill" href="./how-it-works/#samples">How it works<span class="sr-only">: eight sample dashboards</span> <span aria-hidden="true">→</span></a></article>
+      <article class="feature-card" id="card-samples"><div class="feature-tags"><span class="status status-built">Built in</span></div><h3>Seven sample dashboards</h3><p>Working examples over the built-in Databricks <code>samples</code> catalog, from taxi trips to world weather, so you can try LakeDash in most workspaces, including Databricks Free Edition.</p><p class="feature-key mono">samples.* · Free Edition</p><a class="feature-drill" href="./how-it-works/#samples">How it works<span class="sr-only">: eight sample dashboards</span> <span aria-hidden="true">→</span></a></article>
     </div>
   </section>
 
@@ -111,7 +111,7 @@
       <li><strong>Caches live in app memory.</strong> A restart, deploy or evening stop empties them, and they aren’t shared between app instances.</li>
       <li><strong>Rows are capped and arrive as text.</strong> 500,000 rows by default, so aggregate in SQL.</li>
       <li><strong>Not an automatic Power BI converter.</strong> Measures are rewritten as SQL and reconciled. Metric views and Genie Agents are reviewed and provisioned separately.</li>
-      <li><strong>Ask Genie needs a Genie space you build.</strong> LakeBoard never creates or changes spaces.</li>
+      <li><strong>Ask Genie needs a Genie space you build.</strong> LakeDash never creates or changes spaces.</li>
       <li><strong>No native mobile app or Teams embedding.</strong> Phones get the responsive browser layout.</li>
     </ul>
   </section>
@@ -119,9 +119,9 @@
   <section class="features-next" aria-labelledby="next-title">
     <h2 id="next-title">Want the detail behind <em>each card?</em></h2>
     <p>The technical page explains the mechanism, the configuration fields and commands, and the limits for every feature, with links to the decision record behind it.</p>
-    <div class="features-actions"><a class="button primary" href="./how-it-works/">How it works <span aria-hidden="true">↘</span></a><a class="text-link" href="https://github.com/DoneelM/LakeBoard/tree/main/docs/decisions">Read the decision records <span aria-hidden="true">↗</span></a></div>
+    <div class="features-actions"><a class="button primary" href="./how-it-works/">How it works <span aria-hidden="true">↘</span></a><a class="text-link" href="https://github.com/DoneelM/LakeDash/tree/main/docs/decisions">Read the decision records <span aria-hidden="true">↗</span></a></div>
   </section>
 </main>
-<footer class="site-footer dark"><div class="wrap footer-inner"><a class="wordmark" href="../"><img src="../assets/logo.svg" width="26" height="26" alt="">LakeBoard</a><p>An independent project by <a href="https://aiagents.nz/">Doneel Maran · aiagents.nz</a>. Built on Databricks.</p><a href="https://github.com/DoneelM/LakeBoard_website">Website source ↗</a></div></footer>
+<footer class="site-footer dark"><div class="wrap footer-inner"><a class="wordmark" href="../"><img src="../assets/logo.svg" width="26" height="26" alt="">LakeDash</a><p>An independent project by <a href="https://aiagents.nz/">Doneel Maran · aiagents.nz</a>. Built on Databricks.</p><a href="https://github.com/DoneelM/LakeDash_website">Website source ↗</a></div></footer>
 </body>
 </html>
