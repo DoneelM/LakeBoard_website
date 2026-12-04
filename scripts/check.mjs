@@ -56,7 +56,7 @@ for (const [page, text] of sources) {
   assert.ok(csp, `Missing Content-Security-Policy meta in ${page}`);
   assert.ok(!/unsafe-(inline|eval)/.test(csp), `CSP must not allow unsafe-inline or unsafe-eval in ${page}`);
 }
-// src/_headers sends the same policy as a real header on Cloudflare Pages, plus frame-ancestors (meta tags can't).
+// src/_headers sends the same policy as a real header on Cloudflare, plus frame-ancestors (meta tags can't).
 const headerCsp = (await readFile(`${root}/_headers`, 'utf8')).match(/^\s+Content-Security-Policy: (.+)$/m)?.[1];
 const metaCsps = new Set([...sources.values()].map((text) => text.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1]));
 assert.equal(metaCsps.size, 1, 'Every page must carry the same meta Content-Security-Policy, as src/_headers sends one for all');

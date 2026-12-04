@@ -1,0 +1,13 @@
+// Cloudflare Workers Builds deploys this site as static assets: no Worker code runs.
+// The build command (set in the Cloudflare dashboard) is `npm run check && npm test && npm run build`,
+// and `npx wrangler deploy` then uploads dist/. `name` must match the Worker's name in the dashboard.
+{
+  "name": "lakedash",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with a 404 status, and /features serves /features/index.html.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

@@ -3,3 +3,4 @@ node_modules/
 .lighthouseci/
 .DS_Store
 *.log
+.wrangler/
