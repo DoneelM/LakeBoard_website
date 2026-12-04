@@ -155,7 +155,7 @@ python -m pytest -q</code></pre>
           <li>No upload-and-publish UI. Handed-over folders go through the normal review and release process.</li>
           <li>Genie One MCP is for authoring. It is separate from the in-app Ask Genie bar.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0011-agent-independent-dashboard-authoring.md">Decision record ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/DASHBOARD_WORKFLOW.md">DASHBOARD_WORKFLOW.md ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/BUSINESS_AUTHORS.md">BUSINESS_AUTHORS.md ↗</a><a class="tech-back" href="../#card-agent-authoring">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0012-agent-independent-dashboard-authoring.md">Decision record ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/DASHBOARD_WORKFLOW.md">DASHBOARD_WORKFLOW.md ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/BUSINESS_AUTHORS.md">BUSINESS_AUTHORS.md ↗</a><a class="tech-back" href="../#card-agent-authoring">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="page-kit" aria-labelledby="page-kit-title">
@@ -531,10 +531,10 @@ dash.genieContext(() =&gt; ({ Period: 'January 2016', Borough: state.borough || 
         <h2 id="promotion-title">Dev, test and prod from one branch flow</h2>
         <p class="tech-summary">What was tested is what reaches prod, and the same SQL runs everywhere.</p>
         <h3>How it works</h3>
-        <p><code>develop</code>, <code>release</code> and <code>main</code> deploy to dev, test and prod through the example GitHub Actions (<code>.github/workflows/deploy.yml</code>) or Azure DevOps (<code>azure-pipelines.yml</code>) pipelines. SQL is written with prod catalog names; the app works out its environment from the workspace host (or <code>PORTAL_ENV</code>) and swaps catalog names using <code>src/environments.yml</code>. One feature branch is opened as a pull request into each branch in turn, never merging <code>develop</code> back into it.</p>
-        <p>Every pull request runs the static checks and tests with no workspace credentials. A push installs a pinned, checksum-verified Databricks CLI, runs <code>bundle validate</code>, runs every dataset with <code>LIMIT 0</code>, builds the source map, runs <code>databricks bundle deploy</code> and starts the app. Deploys to one environment queue one at a time.</p>
+        <p><code>develop</code>, <code>release</code> and <code>main</code> deploy to dev, test and prod through the example GitHub Actions (<code>.github/workflows/deploy.yml</code>) or Azure DevOps (<code>azure-pipelines.yml</code>) pipelines. SQL is written with prod catalog names; the app works out its environment from the workspace host (or <code>PORTAL_ENV</code>) and swaps catalog names using <code>src/environments.yml</code>. A deployed app whose host matches no environment, or is blank, refuses to start rather than fall back to prod catalogs. One feature branch is opened as a pull request into each branch in turn, never merging <code>develop</code> back into it.</p>
+        <p>Every pull request runs the static checks and tests with no workspace credentials. A push installs a pinned, checksum-verified Databricks CLI, runs <code>bundle validate</code>, runs every dataset with <code>LIMIT 0</code>, builds the source map, runs <code>databricks bundle deploy</code> and starts the app. If the app already exists but the deploying principal’s bundle state doesn’t know it (created by hand, or deployed by a person), the deploy binds it and deploys again, so it updates the app instead of failing. Deploys to one environment queue one at a time.</p>
         <figure class="dg">
-          <div class="dg-promo"><div class="dg-node is-actor"><strong>Feature branch</strong><span>cut from main</span></div><ol class="dg-promo-lanes"><li><span class="dg-step mono">PR 1</span><span class="dg-branch mono">develop</span><span class="dg-arrow"></span><div class="dg-node"><strong>dev</strong><span>lakedash-dev · e.g. main_dev</span></div><span class="dg-note">stopped after deploy</span></li><li><span class="dg-step mono">PR 2</span><span class="dg-branch mono">release</span><span class="dg-arrow"></span><div class="dg-node"><strong>test</strong><span>lakedash-test · e.g. main_test</span></div><span class="dg-note">stopped after deploy</span></li><li><span class="dg-step mono">PR 3</span><span class="dg-branch mono">main</span><span class="dg-arrow"></span><div class="dg-node is-go"><strong>prod</strong><span>lakedash · e.g. main_prod</span></div><span class="dg-note">evening stop job you create</span></li></ol></div>
+          <div class="dg-promo"><div class="dg-node is-actor"><strong>Feature branch</strong><span>cut from main</span></div><ol class="dg-promo-lanes"><li><span class="dg-step mono">PR 1</span><span class="dg-branch mono">develop</span><span class="dg-arrow"></span><div class="dg-node"><strong>dev</strong><span>lakedash-dev · e.g. main_dev</span></div><span class="dg-note">left running (GitHub Actions)</span></li><li><span class="dg-step mono">PR 2</span><span class="dg-branch mono">release</span><span class="dg-arrow"></span><div class="dg-node"><strong>test</strong><span>lakedash-test · e.g. main_test</span></div><span class="dg-note">stopped after deploy</span></li><li><span class="dg-step mono">PR 3</span><span class="dg-branch mono">main</span><span class="dg-arrow"></span><div class="dg-node is-go"><strong>prod</strong><span>lakedash · e.g. main_prod</span></div><span class="dg-note">evening stop job you create</span></li></ol></div>
           <figcaption>The same feature branch goes into each branch in turn, so prod gets exactly what test ran. SQL names the prod catalog; the app swaps it per environment.</figcaption>
         </figure>
         <h3>Set it up</h3>
@@ -545,7 +545,7 @@ catalogs:
 
 # dashboard.yml: keep unfinished work out of prod
 environments: [dev, test]</code></pre>
-        <p>Keep workspace hosts and warehouse ids out of git with two gitignored files, <code>databricks.local.yml</code> and <code>src/environments.local.yml</code>:</p>
+        <p>Keep workspace hosts and warehouse ids out of git with two gitignored files, <code>databricks.local.yml</code> and <code>src/environments.local.yml</code>. The GitHub Actions deploy writes both from the GitHub environment just before <code>bundle validate</code>, with the host kept as a secret so it is masked in public logs:</p>
         <pre class="tech-code" tabindex="0"><code>targets:
   dev:
     workspace: {host: https://&lt;your-workspace-host&gt;}
@@ -554,9 +554,10 @@ environments: [dev, test]</code></pre>
         <ul class="tech-limits">
           <li>It needs discipline: one merge of <code>develop</code> into a feature branch carries unreleased work into test and prod.</li>
           <li>Three pull requests per change means more reviews and pipeline runs.</li>
-          <li>CI doesn’t see the local override files; pipelines use their own variables.</li>
+          <li>The Azure DevOps example doesn’t write the local override files; it uses committed values or its own variables.</li>
+          <li>A local run with a blank host and no <code>PORTAL_ENV</code> still resolves to prod.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0004-promotion-same-branch-to-each-environment.md">Decision 0004 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0010-local-overrides-for-workspace-details.md">Decision 0010 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/PROMOTION.md">PROMOTION.md ↗</a><a class="tech-back" href="../#card-promotion">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0004-promotion-same-branch-to-each-environment.md">Decision 0004 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0010-local-overrides-for-workspace-details.md">Decision 0010 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0019-fail-closed-host-resolution.md">Decision 0019 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0020-deploy-updates-an-existing-app.md">Decision 0020 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/PROMOTION.md">PROMOTION.md ↗</a><a class="tech-back" href="../#card-promotion">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="publishing-guards" aria-labelledby="publishing-guards-title">
@@ -592,9 +593,10 @@ python scripts/approve.py &lt;slug&gt; --write    # record them, in the same pul
       <section class="tech" id="cost-controls" aria-labelledby="cost-controls-title">
         <div class="tech-head"><p class="eyebrow">Run and deliver</p><span class="status status-built">Built in</span><span class="status status-setup">You set it up</span></div>
         <h2 id="cost-controls-title">Apps that stop when idle</h2>
-        <p class="tech-summary">A Databricks App bills while it runs, so dev and test stop after each deploy and prod can stop in the evening.</p>
+        <p class="tech-summary">A Databricks App bills while it runs, so test stops after each deploy and prod can stop in the evening. The GitHub Actions example leaves dev running.</p>
         <h3>How it works</h3>
-        <p><strong>Dev and test:</strong> the deploy pipeline starts the app with the new code, then stops it. The stop step always runs (<code>if: always()</code> or <code>condition: always()</code>), retries five times 20 seconds apart, and fails the run if the app still won’t stop. A manual run can choose to keep it running.</p>
+        <p><strong>Dev (GitHub Actions):</strong> after a <code>develop</code> deploy the pipeline starts <code>lakedash-dev</code> and leaves it running, so the latest deploy can be opened straight away. Its compute bills until someone stops it.</p>
+        <p><strong>Test (and dev on Azure DevOps):</strong> the deploy pipeline starts the app with the new code, then stops it. The stop step always runs (<code>if: always()</code> or <code>condition: always()</code>), retries five times 20 seconds apart, and fails the run if the app still won’t stop. A manual run can choose to keep it running.</p>
         <p><strong>Prod:</strong> a scheduled Databricks job stops the app in the evening, for example at 18:00 on weekdays, as a principal with <code>CAN_MANAGE</code> on the app. That job is not in the repository; you create it in the prod workspace. Nothing has to start prod again: the first person to open the portal does. See the <a href="../../#business-hours">business-hours cost example</a> for a timed start and stop pattern.</p>
         <h3>Set it up</h3>
         <pre class="tech-code" tabindex="0"><code>databricks -p &lt;profile&gt; apps start lakedash-dev
@@ -607,6 +609,7 @@ databricks apps stop lakedash        # or the SDK: w.apps.stop("lakedash")</code
           <li>The first person after a stop waits for the app to start and for their queries.</li>
           <li>Stopping empties the in-memory cache, and warming only runs once the app is up.</li>
           <li>The evening job lives outside the repository, so it is easy to forget when the app is renamed.</li>
+          <li>With GitHub Actions, dev bills around the clock unless someone stops it.</li>
         </ul>
         <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0005-stop-apps-after-deploy-and-at-6pm.md">Decision 0005 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#starting-and-stopping-cost">Starting and stopping ↗</a><a class="tech-back" href="../#card-cost-controls">← Back to the card</a></p>
       </section>
