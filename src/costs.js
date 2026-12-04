@@ -17,11 +17,11 @@ function update() {
 input.addEventListener('input', update);
 schedule.addEventListener('change', () => {
   update();
-  dispatchEvent(new Event('lakeboard:layout'));
+  dispatchEvent(new Event('lakedash:layout'));
 });
 update();
 
 // Expanded source notes change the positions of the following reveal sections.
 document.querySelector('.cost-method').addEventListener('toggle', () => {
-  dispatchEvent(new Event('lakeboard:layout'));
+  dispatchEvent(new Event('lakedash:layout'));
 });

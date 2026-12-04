@@ -5,15 +5,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06080C">
-  <title>LakeBoard · How it works</title>
-  <meta name="description" content="How each LakeBoard feature works: the mechanism, the dashboard.yml fields and commands to set it up, and its limits, with links to the decision records.">
-  <meta property="og:title" content="LakeBoard · How it works">
-  <meta property="og:description" content="The mechanism, configuration and limits behind every LakeBoard feature.">
+  <title>LakeDash · How it works</title>
+  <meta name="description" content="How each LakeDash feature works: the mechanism, the dashboard.yml fields and commands to set it up, and its limits, with links to the decision records.">
+  <meta property="og:title" content="LakeDash · How it works">
+  <meta property="og:description" content="The mechanism, configuration and limits behind every LakeDash feature.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://doneelm.github.io/LakeBoard_website/features/how-it-works/">
-  <link rel="canonical" href="https://doneelm.github.io/LakeBoard_website/features/how-it-works/">
-  <meta property="og:image" content="https://doneelm.github.io/LakeBoard_website/assets/social-preview.jpg">
-  <meta property="og:image:alt" content="LakeBoard showcase with actual dashboard screenshots and the headline Many dashboards. One shared app.">
+  <meta property="og:url" content="https://lakedash.dev/features/how-it-works/">
+  <link rel="canonical" href="https://lakedash.dev/features/how-it-works/">
+  <meta property="og:image" content="https://lakedash.dev/assets/social-preview.jpg">
+  <meta property="og:image:alt" content="LakeDash showcase with actual dashboard screenshots and the headline Many dashboards. One shared app.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,22 +24,22 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="wordmark" href="../../" aria-label="LakeBoard home"><img src="../../assets/logo.svg" width="32" height="32" alt="">LakeBoard<span class="brand-dot">/</span></a>
+  <a class="wordmark" href="../../" aria-label="LakeDash home"><img src="../../assets/logo.svg" width="32" height="32" alt="">LakeDash<span class="brand-dot">/</span></a>
   <nav aria-label="Main navigation"><a href="../../#approach">The approach</a><a href="../../#dashboards">Dashboards</a><a href="../../#costs">Costs</a><a href="../../#build">Build with it</a><a href="../" aria-current="page">Features</a></nav>
   <div class="header-actions">
     <div class="site-modes" role="group" aria-label="Website mode">
       <a href="../../" aria-current="true">Human</a>
       <a href="../../agent/">Agent</a>
     </div>
-    <a class="header-github" href="https://github.com/DoneelM/LakeBoard">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="header-github" href="https://github.com/DoneelM/LakeDash">GitHub <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main id="main" class="wrap tech-page">
   <div class="features-intro">
     <a class="back-link" href="../"><span aria-hidden="true">←</span> All features</a>
-    <p class="eyebrow">LakeBoard / How it works</p>
+    <p class="eyebrow">LakeDash / How it works</p>
     <h1>How each feature <em>works.</em></h1>
-    <p>The mechanism, the configuration and the limits behind every card on the features page. Field names, files and commands come from the LakeBoard repository; each section links to the decision record that explains why it works that way.</p>
+    <p>The mechanism, the configuration and the limits behind every card on the features page. Field names, files and commands come from the LakeDash repository; each section links to the decision record that explains why it works that way.</p>
   </div>
 
   <div class="tech-layout">
@@ -79,7 +79,7 @@
         <h3>How it works</h3>
         <p>At start-up the app reads every <code>dashboard.yml</code> and SQL file under <code>src/dashboards/</code> from disk and validates them. Each valid folder becomes <code>/d/&lt;slug&gt;</code>, listed in a left navigation grouped by section (with optional <a href="#nav-groups">sub-menus</a>) and on a home page of tiles. People only see the dashboards they may open. A folder that fails validation is left out of the navigation and reported by the health endpoint; the other dashboards keep working. There is no database: query results live in an in-memory cache.</p>
         <figure class="dg">
-          <div class="dg-flow"><div class="dg-node is-actor"><strong>Viewer</strong><span>browser, signed in with workspace SSO</span></div><div class="dg-arrow"></div><div class="dg-node is-app"><strong>LakeBoard app</strong><span>one per environment · checks groups · serves /d/&lt;slug&gt;</span></div><div class="dg-arrow"></div><div class="dg-fan"><div class="dg-fan-row"><span class="dg-label">viewer token</span><div class="dg-node is-data"><strong>SQL warehouse</strong><span>dataset queries, with UC grants, filters and masks</span></div></div><div class="dg-fan-row"><span class="dg-label">viewer token</span><div class="dg-node is-data"><strong>Genie space</strong><span>Ask Genie questions</span></div></div><div class="dg-fan-row"><span class="dg-label is-sp">app identity</span><div class="dg-node is-sp"><strong>App-identity work</strong><span>freshness metadata, auth: app datasets, warming</span></div></div></div></div>
+          <div class="dg-flow"><div class="dg-node is-actor"><strong>Viewer</strong><span>browser, signed in with workspace SSO</span></div><div class="dg-arrow"></div><div class="dg-node is-app"><strong>LakeDash app</strong><span>one per environment · checks groups · serves /d/&lt;slug&gt;</span></div><div class="dg-arrow"></div><div class="dg-fan"><div class="dg-fan-row"><span class="dg-label">viewer token</span><div class="dg-node is-data"><strong>SQL warehouse</strong><span>dataset queries, with UC grants, filters and masks</span></div></div><div class="dg-fan-row"><span class="dg-label">viewer token</span><div class="dg-node is-data"><strong>Genie space</strong><span>Ask Genie questions</span></div></div><div class="dg-fan-row"><span class="dg-label is-sp">app identity</span><div class="dg-node is-sp"><strong>App-identity work</strong><span>freshness metadata, auth: app datasets, warming</span></div></div></div></div>
           <figcaption>One request path for every dashboard. Calls run with the viewer’s own token, except the app-identity work in the last row.</figcaption>
         </figure>
         <pre class="tech-code" tabindex="0"><code>/                         home: dashboards you may open, by section
@@ -103,7 +103,7 @@ src/dashboards/my-dashboard/
           <li>The pipeline checks fail the whole deploy, so one broken dashboard blocks every dashboard’s release.</li>
           <li>Pages are code. There is no drag-and-drop editor.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0001-one-app-one-folder-per-dashboard.md">Decision 0001 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/DESIGN.md">DESIGN.md ↗</a><a class="tech-back" href="../#card-one-app">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0001-one-app-one-folder-per-dashboard.md">Decision 0001 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/DESIGN.md">DESIGN.md ↗</a><a class="tech-back" href="../#card-one-app">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="nav-groups" aria-labelledby="nav-groups-title">
@@ -113,8 +113,8 @@ src/dashboards/my-dashboard/
         <h3>How it works</h3>
         <p>A dashboard can set an optional <code>group:</code> in <code>dashboard.yml</code>. Dashboards in the same section with the same group are listed under one heading, indented with an accent bar, placed where the group’s first dashboard (by <code>order</code>) would be. The heading is a <code>&lt;details open&gt;</code> element: expanded by default, no script, and it works from the keyboard. Home-page cards stay flat.</p>
         <figure class="tech-capture">
-          <a href="../../assets/nav-sub-menu.jpg"><img src="../../assets/nav-sub-menu.jpg" width="236" height="266" loading="lazy" alt="LakeBoard's left navigation in dark mode. The Travel section lists Travel Operations, then an expanded Detailed reports heading with Travel Marketplace and Guest Experience indented beneath it behind an accent bar, Guest Experience highlighted as the current page. The Retail section follows."></a>
-          <figcaption>Captured from the LakeBoard app running locally, with no workspace connected. For this capture, Travel Marketplace and Guest Experience were given <code>group: Detailed reports</code>; the public samples don’t set a group.</figcaption>
+          <a href="../../assets/nav-sub-menu.jpg"><img src="../../assets/nav-sub-menu.jpg" width="236" height="266" loading="lazy" alt="LakeDash's left navigation in dark mode. The Travel section lists Travel Operations, then an expanded Detailed reports heading with Travel Marketplace and Guest Experience indented beneath it behind an accent bar, Guest Experience highlighted as the current page. The Retail section follows."></a>
+          <figcaption>Captured from the LakeDash app running locally, with no workspace connected. For this capture, Travel Marketplace and Guest Experience were given <code>group: Detailed reports</code>; the public samples don’t set a group.</figcaption>
         </figure>
         <h3>Set it up</h3>
         <pre class="tech-code" tabindex="0"><code>section: Travel
@@ -126,7 +126,7 @@ order: 20</code></pre>
           <li>The name is repeated in each member’s <code>dashboard.yml</code>, so a typo makes a second group. The checks don’t flag near-duplicates.</li>
           <li><code>group</code> (one sub-menu heading) and <code>groups</code> (who may open the dashboard) are different keys with similar names.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0017-navigation-sub-menus.md">Decision 0017 ↗</a><a class="tech-back" href="../#card-nav-groups">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0017-navigation-sub-menus.md">Decision 0017 ↗</a><a class="tech-back" href="../#card-nav-groups">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="agent-authoring" aria-labelledby="agent-authoring-title">
@@ -139,7 +139,7 @@ order: 20</code></pre>
         <p>One rule matters most: <strong>keep the SQL, not the question</strong>. Every hosted number comes from a SQL file in the folder, and a page never asks Genie for its numbers. If a prototype used Genie, keep the SQL from Genie’s “Show code”. <code>docs/BUSINESS_AUTHORS.md</code> walks business authors through the repository route step by step, from branch to pull request.</p>
         <h3>Set it up</h3>
         <p>Open the repository in your coding tool and brief it. This prompt comes from the project README:</p>
-        <pre class="tech-code" tabindex="0"><code>Read AGENTS.md and follow docs/DASHBOARD_WORKFLOW.md to build a LakeBoard dashboard.
+        <pre class="tech-code" tabindex="0"><code>Read AGENTS.md and follow docs/DASHBOARD_WORKFLOW.md to build a LakeDash dashboard.
 Use docs/AUTHORING.md for the APIs and City Trips as the example.
 The dashboard should answer [question] for [audience], using [approved data].
 The owning team is [team], the section is [section], and allowed viewers are [groups].
@@ -155,7 +155,7 @@ python -m pytest -q</code></pre>
           <li>No upload-and-publish UI. Handed-over folders go through the normal review and release process.</li>
           <li>Genie One MCP is for authoring. It is separate from the in-app Ask Genie bar.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0011-agent-independent-dashboard-authoring.md">Decision record ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/DASHBOARD_WORKFLOW.md">DASHBOARD_WORKFLOW.md ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/BUSINESS_AUTHORS.md">BUSINESS_AUTHORS.md ↗</a><a class="tech-back" href="../#card-agent-authoring">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0012-agent-independent-dashboard-authoring.md">Decision record ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/DASHBOARD_WORKFLOW.md">DASHBOARD_WORKFLOW.md ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/BUSINESS_AUTHORS.md">BUSINESS_AUTHORS.md ↗</a><a class="tech-back" href="../#card-agent-authoring">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="page-kit" aria-labelledby="page-kit-title">
@@ -180,7 +180,7 @@ dash.onData(() =&gt; {
 &lt;/script&gt;</code></pre>
         <p>Rebrand in <code>src/environments.yml</code>:</p>
         <pre class="tech-code" tabindex="0"><code>brand:
-  name: LakeBoard
+  name: LakeDash
   logo: /static/brand/logo.svg
 locale: en-US          # how kit.fmt writes numbers and dates</code></pre>
         <h3>Limits</h3>
@@ -189,7 +189,7 @@ locale: en-US          # how kit.fmt writes numbers and dates</code></pre>
           <li>Rows are capped at 500,000 by default. Aim for under 100,000 and aggregate in SQL.</li>
           <li>Extra libraries must be bundled in <code>src/static/vendor</code> and listed under <code>libs:</code> by whoever runs the portal.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/AUTHORING.md#4-the-page-indexhtml">AUTHORING.md: the page ↗</a><a class="tech-back" href="../#card-page-kit">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md#4-the-page-indexhtml">AUTHORING.md: the page ↗</a><a class="tech-back" href="../#card-page-kit">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="claude-artifacts" aria-labelledby="claude-artifacts-title">
@@ -222,7 +222,7 @@ datasets:
           <li>Scripts run wrapped in a function, so a top-level <code>return</code> or <code>document.currentScript</code> behaves differently.</li>
           <li>Drafts are hidden, not secret: anyone with repository access can read them.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0011-claude-dashboard-artifacts.md">Decision 0011 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/AUTHORING.md#importing-a-claude-dashboard">AUTHORING.md: importing ↗</a><a class="tech-back" href="../#card-claude-artifacts">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0011-claude-dashboard-artifacts.md">Decision 0011 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md#importing-a-claude-dashboard">AUTHORING.md: importing ↗</a><a class="tech-back" href="../#card-claude-artifacts">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="power-bi" aria-labelledby="power-bi-title">
@@ -245,7 +245,7 @@ python scripts/pbip_summary.py &lt;path to .pbip or folder&gt;   # --json for JS
           <li>Metric views and curated Genie Agents in the migration pattern are reviewed and provisioned separately.</li>
           <li>Paginated reports, emailed subscriptions and data alerts have no equivalent yet.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/MIGRATION.md">MIGRATION.md ↗</a><a class="tech-back" href="../#card-power-bi">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/MIGRATION.md">MIGRATION.md ↗</a><a class="tech-back" href="../#card-power-bi">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="responsive" aria-labelledby="responsive-title">
@@ -259,19 +259,18 @@ python scripts/pbip_summary.py &lt;path to .pbip or folder&gt;   # --json for JS
         <h3>Limits</h3>
         <ul class="tech-limits">
           <li>This is a responsive browser layout, not a native mobile app.</li>
-          <li>Databricks documents access to Apps through its Genie mobile app; testing LakeBoard inside it is separate.</li>
+          <li>Databricks documents access to Apps through its Genie mobile app; testing LakeDash inside it is separate.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard#phone-layout">README: phone layout ↗</a><a class="tech-back" href="../#card-responsive">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash#phone-layout">README: phone layout ↗</a><a class="tech-back" href="../#card-responsive">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="samples" aria-labelledby="samples-title">
         <div class="tech-head"><p class="eyebrow">Build</p><span class="status status-built">Built in</span></div>
-        <h2 id="samples-title">Eight sample dashboards</h2>
-        <p class="tech-summary">Each reads only the built-in <code>samples</code> catalog, so LakeBoard runs in most Unity Catalog workspaces on day one.</p>
+        <h2 id="samples-title">Seven sample dashboards</h2>
+        <p class="tech-summary">Each reads only the built-in <code>samples</code> catalog, so LakeDash runs in most Unity Catalog workspaces on day one.</p>
         <h3>How it works</h3>
         <div class="tech-table-wrap" role="region" aria-label="Sample dashboards and the data they read" tabindex="0"><table class="tech-table"><thead><tr><th scope="col">Sample</th><th scope="col">Reads</th><th scope="col">Shows</th></tr></thead><tbody>
-          <tr><th scope="row">City Trips</th><td><code>samples.nyctaxi</code></td><td>Trips by day and hour, busy ZIP codes, fares by distance</td></tr>
-          <tr><th scope="row">Sales &amp; Margin</th><td><code>samples.tpch</code></td><td>Revenue, discount and margin, year on year</td></tr>
+          <tr><th scope="row">City Trips</th><td><code>samples.nyctaxi</code></td><td>The January 2016 blizzard against a normal day, rush-hour speed, where trips go, airport runs</td></tr>
           <tr><th scope="row">Bakery Franchises</th><td><code>samples.bakehouse</code></td><td>Franchise sales, products and reviews on a map</td></tr>
           <tr><th scope="row">Travel Operations</th><td><code>samples.wanderbricks</code></td><td>Overview, saved destinations, property drill-down, guest experience, TV view</td></tr>
           <tr><th scope="row">Travel Marketplace</th><td><code>samples.wanderbricks</code></td><td>Bookings and seasonality across 42 destinations, down to each property</td></tr>
@@ -279,7 +278,7 @@ python scripts/pbip_summary.py &lt;path to .pbip or folder&gt;   # --json for JS
           <tr><th scope="row">Omnichannel Retail</th><td><code>samples.tpcds_sf1</code></td><td>Store, catalog and web sales, holiday peak, returns</td></tr>
           <tr><th scope="row">World Weather</th><td><code>samples.accuweather</code></td><td>Observed weather and a 15-day forecast for 50 cities</td></tr>
         </tbody></table></div>
-        <p>An extra <code>artifact-demo</code> folder shows a Claude Dashboard artifact page running in the portal. City Trips is the worked example the authoring guide uses throughout.</p>
+        <p>City Trips is the flagship and the worked example the authoring guide uses throughout: every headline on it is worked out from the data on screen.</p>
         <h3>Set it up</h3>
         <pre class="tech-code" tabindex="0"><code>pip install -r src/requirements.txt fastapi uvicorn pytest httpx
 ./scripts/run_local.sh &lt;cli-profile&gt; &lt;warehouse-id&gt;
@@ -290,7 +289,7 @@ python scripts/pbip_summary.py &lt;path to .pbip or folder&gt;   # --json for JS
           <li>Example data only. The 2025 Wanderbricks data is partial, and booked value is not recognised revenue.</li>
           <li>A workspace admin can hide the <code>samples</code> catalog, in which case the samples won’t load.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard#quickstart-about-10-minutes">README: quickstart ↗</a><a class="tech-back" href="../#card-samples">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash#quickstart-about-10-minutes">README: quickstart ↗</a><a class="tech-back" href="../#card-samples">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="viewer-auth" aria-labelledby="viewer-auth-title">
@@ -298,7 +297,7 @@ python scripts/pbip_summary.py &lt;path to .pbip or folder&gt;   # --json for JS
         <h2 id="viewer-auth-title">Queries run as the viewer</h2>
         <p class="tech-summary">Data security lives in one place, Unity Catalog, so a page bug can’t show rows a person isn’t allowed to see.</p>
         <h3>How it works</h3>
-        <p>LakeBoard uses Databricks Apps on-behalf-of user authorization. <code>resources/portal.app.yml</code> requests the <code>sql</code> and <code>genie</code> user scopes, and each dataset query runs with the viewer’s own token (<code>x-forwarded-access-token</code>) through the Statement Execution API. Filter values are always bound as named parameters, never formatted into SQL. Grants, row filters and column masks apply, and query history shows the real person.</p>
+        <p>LakeDash uses Databricks Apps on-behalf-of user authorization. <code>resources/portal.app.yml</code> requests the <code>sql</code> and <code>genie</code> user scopes, and each dataset query runs with the viewer’s own token (<code>x-forwarded-access-token</code>) through the Statement Execution API. Filter values are always bound as named parameters, never formatted into SQL. Grants, row filters and column masks apply, and query history shows the real person.</p>
         <p>A dataset can set <code>auth: app</code>. It then runs as the app’s service principal, one result is shared by everyone who can open the dashboard, and it is refreshed in the background. That serves people who have no data access of their own, such as field staff on one operational dashboard.</p>
         <h3>Set it up</h3>
         <pre class="tech-code" tabindex="0"><code>datasets:
@@ -315,7 +314,7 @@ python scripts/grant_app_access.py --env prod --profile &lt;profile&gt; --wareho
           <li><code>auth: app</code> datasets take no parameters, bypass viewer row-level security and rule out Ask Genie on that dashboard. The checks refuse one unless both the dashboard and the dataset name their <code>groups:</code>.</li>
           <li>Each environment’s service principal needs its own grants, and a view that is dropped and recreated loses them.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0002-queries-run-as-the-viewer.md">Decision 0002 ↗</a><a href="https://learn.microsoft.com/en-us/azure/databricks/dev-tools/databricks-apps/auth">Databricks Apps authorization ↗</a><a class="tech-back" href="../#card-viewer-auth">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0002-queries-run-as-the-viewer.md">Decision 0002 ↗</a><a href="https://learn.microsoft.com/en-us/azure/databricks/dev-tools/databricks-apps/auth">Databricks Apps authorization ↗</a><a class="tech-back" href="../#card-viewer-auth">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="access-layers" aria-labelledby="access-layers-title">
@@ -348,7 +347,7 @@ if (!dash.allowed('prices')) { /* don't draw the Prices tab */ }</code></pre>
           <li>Group names are workspace display names (account groups or groups synced from your identity provider).</li>
           <li>Each person’s groups are cached for one minute, so a removed membership stops counting within about a minute, plus Databricks propagation time.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/OPERATIONS.md#access">OPERATIONS.md: access ↗</a><a class="tech-back" href="../#card-access-layers">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#access">OPERATIONS.md: access ↗</a><a class="tech-back" href="../#card-access-layers">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="safe-sql" aria-labelledby="safe-sql-title">
@@ -376,7 +375,7 @@ python scripts/check.py --env dev --profile &lt;profile&gt; --warehouse &lt;id&g
           <li>The checks prove shape and safety, not correct numbers. Reviewers still check cost, grain and reconciliation.</li>
           <li>Parameters are bound with their type, so a value can’t change the query, but any value of that type is accepted.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/AUTHORING.md#3-sql-rules">AUTHORING.md: SQL rules ↗</a><a class="tech-back" href="../#card-safe-sql">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md#3-sql-rules">AUTHORING.md: SQL rules ↗</a><a class="tech-back" href="../#card-safe-sql">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="csp" aria-labelledby="csp-title">
@@ -399,7 +398,7 @@ image_hosts:
           <li>The policy limits where pages may load code from and send data to. It is one layer of defence, not a promise: the portal still allows inline scripts and styles, so it does not make script injection impossible.</li>
           <li>If a network blocks the tile host, map tiles don’t appear; the points still plot.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/DESIGN.md#security-model">DESIGN.md: security model ↗</a><a class="tech-back" href="../#card-csp">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/DESIGN.md#security-model">DESIGN.md: security model ↗</a><a class="tech-back" href="../#card-csp">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="caching" aria-labelledby="caching-title">
@@ -408,7 +407,7 @@ image_hosts:
         <p class="tech-summary">Safe by default, faster where the data allows, and no database to run.</p>
         <h3>How it works</h3>
         <p>Results are cached in the app’s memory, keyed on dashboard, dataset, bound parameter values and the viewer (or the app). Each result is reused until its <code>cache_ttl</code> runs out (default one hour). The cache is per viewer by default, because queries run as the viewer.</p>
-        <p><code>cache: shared</code> keeps one result for everyone. Before serving it, LakeBoard asks the warehouse to analyse the complete bound query as the reader with <code>LIMIT 0</code>, so a reader without source access gets a 403, never rows. Decisions are remembered per viewer, warehouse, SQL text and parameter names and types, not filter values, so choosing a new filter value reuses the check. Allowed decisions last 30 minutes; denials, including “table not found”, last five. <code>warm:</code> pre-loads listed parameter sets as the app at start-up and at the warm times (07:00 and 13:00 on weekdays by default, prod only); <code>warm_at: startup</code> loads once per process for data that never changes. <code>auth: app</code> datasets re-run in the background every <code>cache_ttl</code> minus five minutes.</p>
+        <p><code>cache: shared</code> keeps one result for everyone. Before serving it, LakeDash asks the warehouse to analyse the complete bound query as the reader with <code>LIMIT 0</code>, so a reader without source access gets a 403, never rows. Decisions are remembered per viewer, warehouse, SQL text and parameter names and types, not filter values, so choosing a new filter value reuses the check. Allowed decisions last 30 minutes; denials, including “table not found”, last five. <code>warm:</code> pre-loads listed parameter sets as the app at start-up and at the warm times (07:00 and 13:00 on weekdays by default, prod only); <code>warm_at: startup</code> loads once per process for data that never changes. <code>auth: app</code> datasets re-run in the background every <code>cache_ttl</code> minus five minutes.</p>
         <figure class="dg">
           <ol class="dg-ladder"><li><div class="dg-q"><span>Is an access decision remembered for this viewer and query?</span></div><div class="dg-outs"><span class="dg-out is-go">Yes: use it</span><span class="dg-out">No: analyse the full query as the reader with LIMIT 0</span></div></li><li><div class="dg-q"><span>What did the check say?</span></div><div class="dg-outs"><span class="dg-out is-go">Allowed: remember 30 min</span><span class="dg-out is-stop">Denied or not found: 403, remember 5 min</span><span class="dg-out is-warn">Other error: 502, not remembered</span></div></li><li><div class="dg-q"><span>Is a shared result cached for these filter values?</span></div><div class="dg-outs"><span class="dg-out is-go">Yes: serve it</span><span class="dg-out">No: run the query and keep it for cache_ttl</span></div></li></ol>
           <figcaption>What happens when someone opens a <code>cache: shared</code> dataset. No shared rows are served until the reader check passes.</figcaption>
@@ -435,7 +434,7 @@ warm:
           <li>A revoked grant can take up to 30 minutes to apply to shared results, and a new grant up to five minutes after a denial. Use per-viewer caching where access must change sooner.</li>
           <li>Every <code>cache: shared</code> query needs a recorded data-team review of its SQL (see <a href="#publishing-guards">reviewed before it runs</a>).</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0003-caching-and-warming.md">Decision 0003 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0013-platform-reliability.md">Decision 0013 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/OPERATIONS.md#how-data-refreshes">How data refreshes ↗</a><a class="tech-back" href="../#card-caching">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0003-caching-and-warming.md">Decision 0003 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0013-platform-reliability.md">Decision 0013 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#how-data-refreshes">How data refreshes ↗</a><a class="tech-back" href="../#card-caching">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="freshness" aria-labelledby="freshness-title">
@@ -465,7 +464,7 @@ static_catalogs: [samples]</code></pre>
           <li>SQL that depends on today’s date can return different rows without any table write.</li>
           <li>Each environment needs the <code>BROWSE</code> grant; without it the panel says the source change time is unavailable.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0009-data-freshness-label.md">Decision 0009 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/OPERATIONS.md#the-freshness-label">OPERATIONS.md: freshness ↗</a><a class="tech-back" href="../#card-freshness">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0009-data-freshness-label.md">Decision 0009 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#the-freshness-label">OPERATIONS.md: freshness ↗</a><a class="tech-back" href="../#card-freshness">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="selective-refresh" aria-labelledby="selective-refresh-title">
@@ -473,7 +472,7 @@ static_catalogs: [samples]</code></pre>
         <h2 id="selective-refresh-title">Selective refresh and query profiling</h2>
         <p class="tech-summary">Refresh stops repeating warehouse work that can’t change the answer.</p>
         <h3>How it works</h3>
-        <p><strong>Refresh data</strong> reads fresh Unity Catalog metadata once for each distinct source of the loaded datasets and compares it with when each query began. Unchanged managed Delta tables and fixed samples revalidate the existing result through the usual access and TTL checks, with a body-free 304 on a matching cache hit. Anything LakeBoard can’t verify reruns: views, external and federated tables, missing metadata, time-dependent SQL and datasets marked <code>refresh: always</code>. <strong>Refresh all</strong> forces every loaded dataset to rerun.</p>
+        <p><strong>Refresh data</strong> reads fresh Unity Catalog metadata once for each distinct source of the loaded datasets and compares it with when each query began. Unchanged managed Delta tables and fixed samples revalidate the existing result through the usual access and TTL checks, with a body-free 304 on a matching cache hit. Anything LakeDash can’t verify reruns: views, external and federated tables, missing metadata, time-dependent SQL and datasets marked <code>refresh: always</code>. <strong>Refresh all</strong> forces every loaded dataset to rerun.</p>
         <p>Every warehouse execution writes a <code>dataset_query</code> log event with the dashboard, dataset, Databricks statement ID, elapsed milliseconds and outcome. It omits SQL text, parameter values, rows and viewer identity.</p>
         <figure class="dg">
           <ol class="dg-ladder"><li><div class="dg-q"><span>Marked <code>refresh: always</code>, time-dependent SQL, or a view, external or federated input?</span></div><div class="dg-outs"><span class="dg-out is-warn">Yes: rerun</span><span class="dg-out">No: next check</span></div></li><li><div class="dg-q"><span>Is fresh metadata available for every direct source?</span></div><div class="dg-outs"><span class="dg-out is-warn">No: rerun</span><span class="dg-out">Yes: next check</span></div></li><li><div class="dg-q"><span>Was any source written after this query began?</span></div><div class="dg-outs"><span class="dg-out is-warn">Yes: rerun</span><span class="dg-out is-go">No: revalidate, 304 if the result is unchanged</span></div></li></ol>
@@ -496,7 +495,7 @@ dash.refreshAll();      // force every loaded dataset</code></pre>
           <li>Refreshing a shared dataset replaces the result for everyone.</li>
           <li>Refresh all does nothing while any query on the page is still running, and says so, so it never skips or duplicates a query.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0016-selective-refresh.md">Decision 0016 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/OPERATIONS.md#profile-a-slow-dataset">Profile a slow dataset ↗</a><a class="tech-back" href="../#card-selective-refresh">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0016-selective-refresh.md">Decision 0016 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#profile-a-slow-dataset">Profile a slow dataset ↗</a><a class="tech-back" href="../#card-selective-refresh">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="ask-genie" aria-labelledby="ask-genie-title">
@@ -519,12 +518,12 @@ dash.refreshAll();      // force every loaded dataset</code></pre>
 dash.genieContext(() =&gt; ({ Period: 'January 2016', Borough: state.borough || 'All' }));</code></pre>
         <h3>Limits</h3>
         <ul class="tech-limits">
-          <li>Only where a space exists. LakeBoard never creates or changes Genie spaces.</li>
+          <li>Only where a space exists. LakeDash never creates or changes Genie spaces.</li>
           <li>Viewers need <code>CAN RUN</code> on the space and <code>SELECT</code> on its tables, and consent once to the <code>genie</code> scope.</li>
           <li>Answers come from the space’s own instructions and SQL, not the dashboard’s files, so they can drift. Check a few against the page first.</li>
           <li>Questions aren’t cached; each one runs SQL on the space’s warehouse.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0006-ask-genie-as-the-viewer.md">Decision 0006 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/OPERATIONS.md#ask-genie">OPERATIONS.md: Ask Genie ↗</a><a class="tech-back" href="../#card-ask-genie">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0006-ask-genie-as-the-viewer.md">Decision 0006 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#ask-genie">OPERATIONS.md: Ask Genie ↗</a><a class="tech-back" href="../#card-ask-genie">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="promotion" aria-labelledby="promotion-title">
@@ -532,10 +531,10 @@ dash.genieContext(() =&gt; ({ Period: 'January 2016', Borough: state.borough || 
         <h2 id="promotion-title">Dev, test and prod from one branch flow</h2>
         <p class="tech-summary">What was tested is what reaches prod, and the same SQL runs everywhere.</p>
         <h3>How it works</h3>
-        <p><code>develop</code>, <code>release</code> and <code>main</code> deploy to dev, test and prod through the example GitHub Actions (<code>.github/workflows/deploy.yml</code>) or Azure DevOps (<code>azure-pipelines.yml</code>) pipelines. SQL is written with prod catalog names; the app works out its environment from the workspace host (or <code>PORTAL_ENV</code>) and swaps catalog names using <code>src/environments.yml</code>. One feature branch is opened as a pull request into each branch in turn, never merging <code>develop</code> back into it.</p>
-        <p>Every pull request runs the static checks and tests with no workspace credentials. A push installs a pinned, checksum-verified Databricks CLI, runs <code>bundle validate</code>, runs every dataset with <code>LIMIT 0</code>, builds the source map, runs <code>databricks bundle deploy</code> and starts the app. Deploys to one environment queue one at a time.</p>
+        <p><code>develop</code>, <code>release</code> and <code>main</code> deploy to dev, test and prod through the example GitHub Actions (<code>.github/workflows/deploy.yml</code>) or Azure DevOps (<code>azure-pipelines.yml</code>) pipelines. SQL is written with prod catalog names; the app works out its environment from the workspace host (or <code>PORTAL_ENV</code>) and swaps catalog names using <code>src/environments.yml</code>. A deployed app whose host matches no environment, or is blank, refuses to start rather than fall back to prod catalogs. One feature branch is opened as a pull request into each branch in turn, never merging <code>develop</code> back into it.</p>
+        <p>Every pull request runs the static checks and tests with no workspace credentials. A push installs a pinned, checksum-verified Databricks CLI, runs <code>bundle validate</code>, runs every dataset with <code>LIMIT 0</code>, builds the source map, runs <code>databricks bundle deploy</code> and starts the app. If the app already exists but the deploying principal’s bundle state doesn’t know it (created by hand, or deployed by a person), the deploy binds it and deploys again, so it updates the app instead of failing. Deploys to one environment queue one at a time.</p>
         <figure class="dg">
-          <div class="dg-promo"><div class="dg-node is-actor"><strong>Feature branch</strong><span>cut from main</span></div><ol class="dg-promo-lanes"><li><span class="dg-step mono">PR 1</span><span class="dg-branch mono">develop</span><span class="dg-arrow"></span><div class="dg-node"><strong>dev</strong><span>lakeboard-dev · e.g. main_dev</span></div><span class="dg-note">stopped after deploy</span></li><li><span class="dg-step mono">PR 2</span><span class="dg-branch mono">release</span><span class="dg-arrow"></span><div class="dg-node"><strong>test</strong><span>lakeboard-test · e.g. main_test</span></div><span class="dg-note">stopped after deploy</span></li><li><span class="dg-step mono">PR 3</span><span class="dg-branch mono">main</span><span class="dg-arrow"></span><div class="dg-node is-go"><strong>prod</strong><span>lakeboard · e.g. main_prod</span></div><span class="dg-note">evening stop job you create</span></li></ol></div>
+          <div class="dg-promo"><div class="dg-node is-actor"><strong>Feature branch</strong><span>cut from main</span></div><ol class="dg-promo-lanes"><li><span class="dg-step mono">PR 1</span><span class="dg-branch mono">develop</span><span class="dg-arrow"></span><div class="dg-node"><strong>dev</strong><span>lakedash-dev · e.g. main_dev</span></div><span class="dg-note">left running (GitHub Actions)</span></li><li><span class="dg-step mono">PR 2</span><span class="dg-branch mono">release</span><span class="dg-arrow"></span><div class="dg-node"><strong>test</strong><span>lakedash-test · e.g. main_test</span></div><span class="dg-note">stopped after deploy</span></li><li><span class="dg-step mono">PR 3</span><span class="dg-branch mono">main</span><span class="dg-arrow"></span><div class="dg-node is-go"><strong>prod</strong><span>lakedash · e.g. main_prod</span></div><span class="dg-note">evening stop job you create</span></li></ol></div>
           <figcaption>The same feature branch goes into each branch in turn, so prod gets exactly what test ran. SQL names the prod catalog; the app swaps it per environment.</figcaption>
         </figure>
         <h3>Set it up</h3>
@@ -546,7 +545,7 @@ catalogs:
 
 # dashboard.yml: keep unfinished work out of prod
 environments: [dev, test]</code></pre>
-        <p>Keep workspace hosts and warehouse ids out of git with two gitignored files, <code>databricks.local.yml</code> and <code>src/environments.local.yml</code>:</p>
+        <p>Keep workspace hosts and warehouse ids out of git with two gitignored files, <code>databricks.local.yml</code> and <code>src/environments.local.yml</code>. The GitHub Actions deploy writes both from the GitHub environment just before <code>bundle validate</code>, with the host kept as a secret so it is masked in public logs:</p>
         <pre class="tech-code" tabindex="0"><code>targets:
   dev:
     workspace: {host: https://&lt;your-workspace-host&gt;}
@@ -555,9 +554,10 @@ environments: [dev, test]</code></pre>
         <ul class="tech-limits">
           <li>It needs discipline: one merge of <code>develop</code> into a feature branch carries unreleased work into test and prod.</li>
           <li>Three pull requests per change means more reviews and pipeline runs.</li>
-          <li>CI doesn’t see the local override files; pipelines use their own variables.</li>
+          <li>The Azure DevOps example doesn’t write the local override files; it uses committed values or its own variables.</li>
+          <li>A local run with a blank host and no <code>PORTAL_ENV</code> still resolves to prod.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0004-promotion-same-branch-to-each-environment.md">Decision 0004 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0010-local-overrides-for-workspace-details.md">Decision 0010 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/PROMOTION.md">PROMOTION.md ↗</a><a class="tech-back" href="../#card-promotion">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0004-promotion-same-branch-to-each-environment.md">Decision 0004 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0010-local-overrides-for-workspace-details.md">Decision 0010 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0019-fail-closed-host-resolution.md">Decision 0019 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0020-deploy-updates-an-existing-app.md">Decision 0020 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/PROMOTION.md">PROMOTION.md ↗</a><a class="tech-back" href="../#card-promotion">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="publishing-guards" aria-labelledby="publishing-guards-title">
@@ -587,29 +587,31 @@ python scripts/approve.py &lt;slug&gt; --write    # record them, in the same pul
           <li>The CLI is pinned, but Python dependencies aren’t locked, and there is no SBOM or vulnerability scan.</li>
           <li>Changing a sample dashboard now also means updating the approval files.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0018-publishing-guards.md">Decision 0018 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/AUTHORING.md#reviews-the-data-team-records">AUTHORING.md: reviews ↗</a><a class="tech-back" href="../#card-publishing-guards">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0018-publishing-guards.md">Decision 0018 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/AUTHORING.md#reviews-the-data-team-records">AUTHORING.md: reviews ↗</a><a class="tech-back" href="../#card-publishing-guards">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="cost-controls" aria-labelledby="cost-controls-title">
         <div class="tech-head"><p class="eyebrow">Run and deliver</p><span class="status status-built">Built in</span><span class="status status-setup">You set it up</span></div>
         <h2 id="cost-controls-title">Apps that stop when idle</h2>
-        <p class="tech-summary">A Databricks App bills while it runs, so dev and test stop after each deploy and prod can stop in the evening.</p>
+        <p class="tech-summary">A Databricks App bills while it runs, so test stops after each deploy and prod can stop in the evening. The GitHub Actions example leaves dev running.</p>
         <h3>How it works</h3>
-        <p><strong>Dev and test:</strong> the deploy pipeline starts the app with the new code, then stops it. The stop step always runs (<code>if: always()</code> or <code>condition: always()</code>), retries five times 20 seconds apart, and fails the run if the app still won’t stop. A manual run can choose to keep it running.</p>
+        <p><strong>Dev (GitHub Actions):</strong> after a <code>develop</code> deploy the pipeline starts <code>lakedash-dev</code> and leaves it running, so the latest deploy can be opened straight away. Its compute bills until someone stops it.</p>
+        <p><strong>Test (and dev on Azure DevOps):</strong> the deploy pipeline starts the app with the new code, then stops it. The stop step always runs (<code>if: always()</code> or <code>condition: always()</code>), retries five times 20 seconds apart, and fails the run if the app still won’t stop. A manual run can choose to keep it running.</p>
         <p><strong>Prod:</strong> a scheduled Databricks job stops the app in the evening, for example at 18:00 on weekdays, as a principal with <code>CAN_MANAGE</code> on the app. That job is not in the repository; you create it in the prod workspace. Nothing has to start prod again: the first person to open the portal does. See the <a href="../../#business-hours">business-hours cost example</a> for a timed start and stop pattern.</p>
         <h3>Set it up</h3>
-        <pre class="tech-code" tabindex="0"><code>databricks -p &lt;profile&gt; apps start lakeboard-dev
-databricks -p &lt;profile&gt; apps stop lakeboard-dev
+        <pre class="tech-code" tabindex="0"><code>databricks -p &lt;profile&gt; apps start lakedash-dev
+databricks -p &lt;profile&gt; apps stop lakedash-dev
 
 # inside a scheduled job in the prod workspace
-databricks apps stop lakeboard        # or the SDK: w.apps.stop("lakeboard")</code></pre>
+databricks apps stop lakedash        # or the SDK: w.apps.stop("lakedash")</code></pre>
         <h3>Limits</h3>
         <ul class="tech-limits">
           <li>The first person after a stop waits for the app to start and for their queries.</li>
           <li>Stopping empties the in-memory cache, and warming only runs once the app is up.</li>
           <li>The evening job lives outside the repository, so it is easy to forget when the app is renamed.</li>
+          <li>With GitHub Actions, dev bills around the clock unless someone stops it.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0005-stop-apps-after-deploy-and-at-6pm.md">Decision 0005 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/OPERATIONS.md#starting-and-stopping-cost">Starting and stopping ↗</a><a class="tech-back" href="../#card-cost-controls">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0005-stop-apps-after-deploy-and-at-6pm.md">Decision 0005 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#starting-and-stopping-cost">Starting and stopping ↗</a><a class="tech-back" href="../#card-cost-controls">← Back to the card</a></p>
       </section>
 
       <section class="tech" id="review-health" aria-labelledby="review-health-title">
@@ -625,19 +627,19 @@ databricks apps stop lakeboard        # or the SDK: w.apps.stop("lakeboard")</co
 
 # src/environments.yml: off by default
 usage_table:
-  prod: main_prod.governance.lakeboard_usage</code></pre>
+  prod: main_prod.governance.lakedash_usage</code></pre>
         <h3>Limits</h3>
         <ul class="tech-limits">
           <li>CI runs the static checks and tests; the review needs a deployed app and suitable access.</li>
           <li>The operator reads system metrics in the workspace UI, and a sparse metrics window can’t establish performance under load.</li>
           <li>App logs are short-lived, and a failed usage-table write is logged and dropped.</li>
         </ul>
-        <p class="tech-links"><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/decisions/0015-review-deployed-apps.md">Decision 0015 ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/OPERATIONS.md#review-a-deployment">Review a deployment ↗</a><a href="https://github.com/DoneelM/LakeBoard/blob/main/docs/OPERATIONS.md#usage">Usage ↗</a><a class="tech-back" href="../#card-review-health">← Back to the card</a></p>
+        <p class="tech-links"><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/decisions/0015-review-deployed-apps.md">Decision 0015 ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#review-a-deployment">Review a deployment ↗</a><a href="https://github.com/DoneelM/LakeDash/blob/main/docs/OPERATIONS.md#usage">Usage ↗</a><a class="tech-back" href="../#card-review-health">← Back to the card</a></p>
       </section>
 
     </div>
   </div>
 </main>
-<footer class="site-footer dark"><div class="wrap footer-inner"><a class="wordmark" href="../../"><img src="../../assets/logo.svg" width="26" height="26" alt="">LakeBoard</a><p>An independent project by <a href="https://aiagents.nz/">Doneel Maran · aiagents.nz</a>. Built on Databricks.</p><a href="https://github.com/DoneelM/LakeBoard_website">Website source ↗</a></div></footer>
+<footer class="site-footer dark"><div class="wrap footer-inner"><a class="wordmark" href="../../"><img src="../../assets/logo.svg" width="26" height="26" alt="">LakeDash</a><p>An independent project by <a href="https://aiagents.nz/">Doneel Maran · aiagents.nz</a>. Built on Databricks.</p><a href="https://github.com/DoneelM/LakeDash_website">Website source ↗</a></div></footer>
 </body>
 </html>

@@ -10,7 +10,7 @@ const css = await readFile(`${root}/styles.css`, 'utf8');
 const js = await readFile(`${root}/app.js`, 'utf8');
 // Every published page gets the same link, anchor and accessibility checks.
 const pages = ['index.html', 'agent/index.html', 'features/index.html', 'features/how-it-works/index.html'];
-const generated = new Set(['agent/lakeboard.md']); // written by scripts/build.mjs
+const generated = new Set(['agent/lakedash.md']); // written by scripts/build.mjs
 const sources = new Map();
 const pageIds = new Map();
 for (const page of pages) {
@@ -56,6 +56,11 @@ for (const [page, text] of sources) {
   assert.ok(csp, `Missing Content-Security-Policy meta in ${page}`);
   assert.ok(!/unsafe-(inline|eval)/.test(csp), `CSP must not allow unsafe-inline or unsafe-eval in ${page}`);
 }
+// src/_headers sends the same policy as a real header on Cloudflare, plus frame-ancestors (meta tags can't).
+const headerCsp = (await readFile(`${root}/_headers`, 'utf8')).match(/^\s+Content-Security-Policy: (.+)$/m)?.[1];
+const metaCsps = new Set([...sources.values()].map((text) => text.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1]));
+assert.equal(metaCsps.size, 1, 'Every page must carry the same meta Content-Security-Policy, as src/_headers sends one for all');
+assert.equal(headerCsp, `${[...metaCsps][0]}; frame-ancestors 'none'`, 'src/_headers must send the pages\' policy plus frame-ancestors');
 const canonicals = pages.map((page) => sources.get(page).match(/rel="canonical" href="([^"]+)"/)[1]);
 const locs = [...(await readFile(`${root}/sitemap.xml`, 'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 assert.deepEqual(locs.sort(), canonicals.sort(), 'sitemap.xml must list exactly the canonical page URLs');

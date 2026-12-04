@@ -13,6 +13,5 @@ const slot = '<!-- agent-context -->';
 if (template.split(slot).length !== 2) throw new Error('Agent page must have exactly one Markdown slot');
 const escapedMarkdown = markdown.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 await writeFile(agentPage, template.replace(slot, () => escapedMarkdown));
-await writeFile(`${root}/dist/agent/lakeboard.md`, markdown);
-await writeFile(`${root}/dist/.nojekyll`, '');
+await writeFile(`${root}/dist/agent/lakedash.md`, markdown);
 console.log('Built dist/ with self-contained static assets.');

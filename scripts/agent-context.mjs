@@ -1,8 +1,8 @@
 import { appAnnual, fabricAnnual, hostingEstimate, operatingHours, PRICING, usd } from '../src/cost-model.js';
 
-const project = 'https://github.com/DoneelM/LakeBoard';
-const website = 'https://doneelm.github.io/LakeBoard_website/';
-const websiteRepo = 'https://github.com/DoneelM/LakeBoard_website';
+const project = 'https://github.com/DoneelM/LakeDash';
+const website = 'https://lakedash.dev/';
+const websiteRepo = 'https://github.com/DoneelM/LakeDash_website';
 const guide = (name) => `${project}/blob/main/docs/${name}.md`;
 const number = new Intl.NumberFormat('en-US');
 
@@ -12,9 +12,9 @@ export function renderAgentContext(verifiedDate) {
   const business = hostingEstimate(dashboards, 'business');
   const fabricChange = (from, to, basis) => usd(Math.abs(fabricAnnual(to, basis) - fabricAnnual(from, basis)));
 
-  return `# LakeBoard
+  return `# LakeDash
 
-LakeBoard is an open-source framework for hosting multiple custom dashboards in one Databricks App. Each dashboard has its own folder in Git under src/dashboards/. Use one portal for a team and environment, or separate portals for departments that need independent deployment, sizing and access.
+LakeDash is an open-source framework for hosting multiple custom dashboards in one Databricks App. Each dashboard has its own folder in Git under src/dashboards/. Use one portal for a team and environment, or separate portals for departments that need independent deployment, sizing and access.
 
 Project: ${project}
 Showcase: ${website}
@@ -23,7 +23,7 @@ License: Apache 2.0
 ## Architecture and governance
 
 - A dashboard folder contains a dashboard.yml manifest, read-only SQL and an HTML view. Coding agents share the same authoring instructions. Review the code and the numbers before deploying.
-- By default, queries run as the signed-in viewer. Unity Catalog applies that viewer's grants, row filters and column masks at query time. LakeBoard caches results separately per viewer and filter combination by default.
+- By default, queries run as the signed-in viewer. Unity Catalog applies that viewer's grants, row filters and column masks at query time. LakeDash caches results separately per viewer and filter combination by default.
 - A dataset can opt into app authorization. Unity Catalog applies the app service principal's grants and policies, and approved viewers may share the cached result. Viewer-specific policies do not govern the shared result. Use shared caching only when the permitted audience can see the same data.
 - The freshness panel shows the underlying source tables, cache timing and known source changes. This signal can help users decide whether to rerun a query.
 - Databricks Genie One MCP can help authors find approved data. In-app Ask Genie is an optional feature backed by a configured Genie Agent and uses viewer authorization.
@@ -60,6 +60,6 @@ Weekday scheduling models ${number.format(operatingHours('business'))} running h
 - [Power BI migration and metric reconciliation](${guide('MIGRATION')})
 - [Access, caching and operations](${guide('OPERATIONS')})
 
-For a Power BI migration, start with one report, document its metrics and filters, and reconcile the output with the original. Review and provision any Unity Catalog metric views or Genie Agents separately. LakeBoard hosts the resulting dashboard folders. The sample gallery uses example data.
+For a Power BI migration, start with one report, document its metrics and filters, and reconcile the output with the original. Review and provision any Unity Catalog metric views or Genie Agents separately. LakeDash hosts the resulting dashboard folders. The sample gallery uses example data.
 `;
 }
